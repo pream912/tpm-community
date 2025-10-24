@@ -259,7 +259,7 @@ const fetchSubcategories = async (categoryId) => {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
-      const response = await axios.get(`/api/categories/${categoryId}/subcategories`, {
+      const response = await axios.get(`/api/subcategories?category_id=${categoryId}`, {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },

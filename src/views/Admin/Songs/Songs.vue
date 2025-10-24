@@ -85,10 +85,10 @@
                           <v-checkbox v-model="editedItem.is_premium" label="Premium"></v-checkbox>
                         </v-col>
                         <v-col cols="12">
-                          <v-file-input v-model="thumbnailFile" label="Thumbnail"></v-file-input>
+                          <v-file-input @change="onThumbnailChange" label="Thumbnail"></v-file-input>
                         </v-col>
                         <v-col cols="12">
-                          <v-file-input v-model="audioFile" label="Audio File"></v-file-input>
+                          <v-file-input @change="onAudioChange" label="Audio File"></v-file-input>
                         </v-col>
                       </v-row>
                     </v-container>
@@ -182,6 +182,14 @@ const formTitle = computed(() => {
   return editedIndex.value === -1 ? 'New Song' : 'Edit Song';
 });
 
+const onThumbnailChange = (event) => {
+  thumbnailFile.value = event.target.files[0];
+};
+
+const onAudioChange = (event) => {
+  audioFile.value = event.target.files[0];
+};
+
 const fetchSongs = async () => {
   loading.value = true;
   try {
@@ -222,7 +230,7 @@ const fetchSubcategories = async (categoryId) => {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
-      const response = await axios.get(`/api/categories/${categoryId}/subcategories`, {
+      const response = await axios.get(`/api/subcategories?category_id=${categoryId}`, {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
@@ -303,10 +311,10 @@ const save = async () => {
     formData.append('is_published', editedItem.value.is_published);
     formData.append('is_premium', editedItem.value.is_premium);
     if (thumbnailFile.value) {
-      formData.append('thumbnail', thumbnailFile.value[0]);
+      formData.append('thumbnail', thumbnailFile.value);
     }
     if (audioFile.value) {
-      formData.append('audio', audioFile.value[0]);
+      formData.append('audio', audioFile.value);
     }
 
     if (editedIndex.value > -1) {
@@ -315,7 +323,6 @@ const save = async () => {
         const response = await axios.patch(`/api/songs/${editedItem.value.id}`, formData, {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
-            'Content-Type': 'multipart/form-data',
           },
         });
         Object.assign(songs.value[editedIndex.value], response.data.data);
@@ -328,7 +335,6 @@ const save = async () => {
         const response = await axios.post('/api/songs', formData, {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
-            'Content-Type': 'multipart/form-data',
           },
         });
         songs.value.push(response.data.data);
