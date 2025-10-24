@@ -12,6 +12,9 @@ import App from './App.vue'
 
 // Composables
 import { createApp } from 'vue'
+import axios from 'axios';
+
+axios.defaults.baseURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5050/'; // Use VITE_BACKEND_URL for Vite projects
 
 // Styles
 import 'unfonts.css'

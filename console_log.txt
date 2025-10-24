@@ -1,0 +1,9 @@
+Frontend console log:
+SubscriptionPlans.vue:209  POST http://localhost:5050/api/subscriptions/plans 500 (Internal Server Error)
+
+Backend console log:
+Supabase getUser error: null
+User authenticated and role set: 38408799-c46e-40bc-bc99-336b23993a5a admin
+Error: Error creating subscription plan
+    at /Users/pream/Documents/Projects/tpm/tpm-backend/src/controllers/subscriptionController.js:25:17
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)

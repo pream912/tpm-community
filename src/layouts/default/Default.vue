@@ -20,14 +20,9 @@
         <span>News</span>
       </v-btn>
 
-      <v-btn to="/churches">
-        <v-icon>mdi-church</v-icon>
-        <span>Churches</span>
-      </v-btn>
-
-      <v-btn to="/profile">
-        <v-icon>mdi-account</v-icon>
-        <span>Profile</span>
+      <v-btn to="/store">
+        <v-icon>mdi-cart</v-icon>
+        <span>Store</span>
       </v-btn>
     </v-bottom-navigation>
   </v-app>
