@@ -46,7 +46,7 @@
                             item-title="name"
                             item-value="id"
                             label="Category"
-                            @update:modelValue="fetchSubcategories"
+                            @update:modelValue="fetchProductSubcategories"
                           ></v-select>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -238,11 +238,11 @@ const fetchProducts = async () => {
   }
 };
 
-const fetchCategories = async () => {
+const fetchProductCategories = async () => {
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
-      const response = await axios.get('/api/categories', {
+      const response = await axios.get('/api/products/categories', {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
@@ -250,16 +250,16 @@ const fetchCategories = async () => {
       categories.value = response.data.data;
     }
   } catch (error) {
-    console.error('Error fetching categories:', error);
+    console.error('Error fetching product categories:', error);
   }
 };
 
-const fetchSubcategories = async (categoryId) => {
+const fetchProductSubcategories = async (categoryId) => {
   if (!categoryId) return;
   try {
     const { data: { session } } = await supabase.auth.getSession();
     if (session) {
-      const response = await axios.get(`/api/subcategories?category_id=${categoryId}`, {
+      const response = await axios.get(`/api/products/subcategories?category_id=${categoryId}`, {
         headers: {
           Authorization: `Bearer ${session.access_token}`,
         },
@@ -267,19 +267,19 @@ const fetchSubcategories = async (categoryId) => {
       subcategories.value = response.data.data;
     }
   } catch (error) {
-    console.error('Error fetching subcategories:', error);
+    console.error('Error fetching product subcategories:', error);
   }
 };
 
 onMounted(() => {
   fetchProducts();
-  fetchCategories();
+  fetchProductCategories();
 });
 
 const editItem = (item) => {
   editedIndex.value = products.value.indexOf(item);
   editedItem.value = Object.assign({}, item);
-  fetchSubcategories(editedItem.value.category_id);
+  fetchProductSubcategories(editedItem.value.category_id);
   dialog.value = true;
 };
 

@@ -112,11 +112,48 @@
                   </v-card-actions>
                 </v-card>
               </v-dialog>
+              <v-dialog v-model="variantDialog" max-width="700px">
+                <v-card>
+                  <v-card-title>
+                    <span class="text-h5">Add Variant</span>
+                  </v-card-title>
+                  <v-card-text>
+                    <v-container>
+                      <v-row>
+                        <v-col cols="12" sm="6">
+                          <v-select
+                            v-model="editedVariant.language_id"
+                            :items="languages"
+                            item-title="name"
+                            item-value="id"
+                            label="Language"
+                          ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                          <v-text-field v-model="editedVariant.version_name" label="Version Name"></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                          <v-textarea v-model="editedVariant.script" label="Script"></v-textarea>
+                        </v-col>
+                        <v-col cols="12">
+                          <v-file-input @change="onVariantAudioChange" label="Audio File"></v-file-input>
+                        </v-col>
+                      </v-row>
+                    </v-container>
+                  </v-card-text>
+                  <v-card-actions>
+                    <v-spacer></v-spacer>
+                    <v-btn color="blue-darken-1" variant="text" @click="closeVariantDialog">Cancel</v-btn>
+                    <v-btn color="blue-darken-1" variant="text" @click="saveVariant">Save</v-btn>
+                  </v-card-actions>
+                </v-card>
+              </v-dialog>
             </v-toolbar>
           </template>
           <template v-slot:item.actions="{ item }">
             <v-icon small class="mr-2" @click="editItem(item)">mdi-pencil</v-icon>
             <v-icon small @click="deleteItem(item)">mdi-delete</v-icon>
+            <v-icon small @click="addVariant(item)">mdi-plus</v-icon>
           </template>
         </v-data-table>
       </v-col>
@@ -140,6 +177,7 @@ const languages = ref([]);
 const loading = ref(true);
 const dialog = ref(false);
 const dialogDelete = ref(false);
+const variantDialog = ref(false);
 const editedIndex = ref(-1);
 const editedItem = ref({
   id: null,
@@ -153,6 +191,12 @@ const editedItem = ref({
   script: '',
   is_published: false,
   is_premium: false,
+});
+const editedVariant = ref({
+  song_id: null,
+  language_id: null,
+  version_name: '',
+  script: '',
 });
 const defaultItem = ref({
   id: null,
@@ -169,6 +213,7 @@ const defaultItem = ref({
 });
 const audioFile = ref(null);
 const thumbnailFile = ref(null);
+const variantAudioFile = ref(null);
 
 const headers = [
   { title: 'Title', key: 'title' },
@@ -188,6 +233,10 @@ const onThumbnailChange = (event) => {
 
 const onAudioChange = (event) => {
   audioFile.value = event.target.files[0];
+};
+
+const onVariantAudioChange = (event) => {
+  variantAudioFile.value = event.target.files[0];
 };
 
 const fetchSongs = async () => {
@@ -277,6 +326,11 @@ const deleteItem = (item) => {
   dialogDelete.value = true;
 };
 
+const addVariant = (item) => {
+  editedVariant.value.song_id = item.id;
+  variantDialog.value = true;
+};
+
 const close = () => {
   dialog.value = false;
   nextTick(() => {
@@ -285,6 +339,19 @@ const close = () => {
     audioFile.value = null;
     thumbnailFile.value = null;
     subcategories.value = [];
+  });
+};
+
+const closeVariantDialog = () => {
+  variantDialog.value = false;
+  nextTick(() => {
+    editedVariant.value = {
+      song_id: null,
+      language_id: null,
+      version_name: '',
+      script: '',
+    };
+    variantAudioFile.value = null;
   });
 };
 
@@ -343,6 +410,31 @@ const save = async () => {
       }
     }
     close();
+  }
+};
+
+const saveVariant = async () => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) {
+    const formData = new FormData();
+    formData.append('language_id', editedVariant.value.language_id);
+    formData.append('version_name', editedVariant.value.version_name);
+    formData.append('script', editedVariant.value.script);
+    if (variantAudioFile.value) {
+      formData.append('audio', variantAudioFile.value);
+    }
+
+    try {
+      await axios.post(`/api/songs/${editedVariant.value.song_id}/versions`, formData, {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      fetchSongs(); // Refresh the songs list
+    } catch (error) {
+      console.error('Error adding song variant:', error);
+    }
+    closeVariantDialog();
   }
 };
 

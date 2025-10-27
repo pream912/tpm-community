@@ -2,6 +2,28 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { createClient } from '@supabase/supabase-js';
 import axios from 'axios';
 
+import Home from '@/views/Home.vue'
+import Audio from '@/views/Audio.vue'
+import News from '@/views/News.vue'
+import Churches from '@/views/Churches.vue'
+import Profile from '@/views/Profile.vue'
+import Store from '@/pages/Store.vue'
+import Login from '@/views/Auth/Login.vue'
+import AdminDashboard from '../views/Admin/Dashboard/Dashboard.vue'
+import AdminUsers from '../views/Admin/Users/Users.vue'
+import AdminSongs from '../views/Admin/Songs/Songs.vue'
+import AdminCategories from '../views/Admin/Categories/Categories.vue'
+import AdminSubcategories from '../views/Admin/Subcategories/Subcategories.vue'
+import AdminSubscriptionPlans from '../views/Admin/SubscriptionPlans/SubscriptionPlans.vue'
+import AdminPrayers from '../views/Admin/Prayers/Prayers.vue'
+import AdminNews from '../views/Admin/News/News.vue'
+import AdminChurches from '../views/Admin/Churches/Churches.vue'
+import AdminProducts from '../views/Admin/Products/Products.vue'
+import AdminProductCategories from '../views/Admin/Products/Categories.vue'
+import AdminProductSubcategories from '../views/Admin/Products/Subcategories.vue'
+import AdminMatrimony from '../views/Admin/Matrimony/Matrimony.vue'
+import AdminLanguages from '../views/Admin/Languages/Languages.vue'
+
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
@@ -14,39 +36,39 @@ const routes = [
       {
         path: '',
         name: 'Home',
-        component: () => import('@/views/Home.vue'),
+        component: Home,
       },
       {
         path: 'audio',
         name: 'Audio',
-        component: () => import('@/views/Audio.vue'),
+        component: Audio,
       },
       {
         path: 'news',
         name: 'News',
-        component: () => import('@/views/News.vue'),
+        component: News,
       },
       {
         path: 'churches',
         name: 'Churches',
-        component: () => import('@/views/Churches.vue'),
+        component: Churches,
       },
       {
         path: 'profile',
         name: 'Profile',
-        component: () => import('@/views/Profile.vue'),
+        component: Profile,
       },
       {
         path: 'store',
         name: 'Store',
-        component: () => import('@/pages/Store.vue'),
+        component: Store,
       },
     ],
   },
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/Auth/Login.vue'),
+    component: Login,
   },
   {
     path: '/admin',
@@ -56,62 +78,72 @@ const routes = [
       {
         path: 'dashboard',
         name: 'AdminDashboard',
-        component: () => import('../views/Admin/Dashboard/Dashboard.vue'),
+        component: AdminDashboard,
       },
       {
         path: 'users',
         name: 'AdminUsers',
-        component: () => import('../views/Admin/Users/Users.vue'),
+        component: AdminUsers,
       },
       {
         path: 'songs',
         name: 'AdminSongs',
-        component: () => import('../views/Admin/Songs/Songs.vue'),
+        component: AdminSongs,
       },
       {
         path: 'categories',
         name: 'AdminCategories',
-        component: () => import('../views/Admin/Categories/Categories.vue'),
+        component: AdminCategories,
       },
       {
         path: 'subcategories',
         name: 'AdminSubcategories',
-        component: () => import('../views/Admin/Subcategories/Subcategories.vue'),
+        component:  AdminSubcategories,
       },
       {
         path: 'subscription-plans',
         name: 'AdminSubscriptionPlans',
-        component: () => import('../views/Admin/SubscriptionPlans/SubscriptionPlans.vue'),
+        component: AdminSubscriptionPlans,
       },
       {
         path: 'prayers',
         name: 'AdminPrayers',
-        component: () => import('../views/Admin/Prayers/Prayers.vue'),
+        component: AdminPrayers,
       },
       {
         path: 'news',
         name: 'AdminNews',
-        component: () => import('../views/Admin/News/News.vue'),
+        component: AdminNews,
       },
       {
         path: 'churches',
         name: 'AdminChurches',
-        component: () => import('../views/Admin/Churches/Churches.vue'),
+        component: AdminChurches,
       },
       {
         path: 'products',
         name: 'AdminProducts',
-        component: () => import('../views/Admin/Products/Products.vue'),
+        component: AdminProducts,
+      },
+      {
+        path: 'products/categories',
+        name: 'AdminProductCategories',
+        component: AdminProductCategories,
+      },
+      {
+        path: 'products/subcategories',
+        name: 'AdminProductSubcategories',
+        component: AdminProductSubcategories,
       },
       {
         path: 'matrimony',
         name: 'AdminMatrimony',
-        component: () => import('../views/Admin/Matrimony/Matrimony.vue'),
+        component: AdminMatrimony,
       },
       {
         path: 'languages',
         name: 'AdminLanguages',
-        component: () => import('../views/Admin/Languages/Languages.vue'),
+        component: AdminLanguages,
       },
     ],
   },

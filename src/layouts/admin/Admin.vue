@@ -80,6 +80,18 @@
             </template>
             <v-list-item-title>Songs</v-list-item-title>
           </v-list-item>
+          <v-list-item to="/admin/categories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape</v-icon>
+            </template>
+            <v-list-item-title>Categories</v-list-item-title>
+          </v-list-item>
+          <v-list-item to="/admin/subcategories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape-outline</v-icon>
+            </template>
+            <v-list-item-title>Subcategories</v-list-item-title>
+          </v-list-item>
         </v-list-group>
 
         <v-list-group value="Ecommerce">
@@ -92,13 +104,13 @@
             </template>
             <v-list-item-title>Products</v-list-item-title>
           </v-list-item>
-          <v-list-item to="/admin/categories">
+          <v-list-item to="/admin/products/categories">
             <template v-slot:prepend>
               <v-icon>mdi-shape</v-icon>
             </template>
             <v-list-item-title>Categories</v-list-item-title>
           </v-list-item>
-          <v-list-item to="/admin/subcategories">
+          <v-list-item to="/admin/products/subcategories">
             <template v-slot:prepend>
               <v-icon>mdi-shape-outline</v-icon>
             </template>
