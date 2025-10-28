@@ -23,6 +23,8 @@ import AdminProductCategories from '../views/Admin/Products/Categories.vue'
 import AdminProductSubcategories from '../views/Admin/Products/Subcategories.vue'
 import AdminMatrimony from '../views/Admin/Matrimony/Matrimony.vue'
 import AdminLanguages from '../views/Admin/Languages/Languages.vue'
+import AdminLayout from '@/layouts/admin/Admin.vue';
+import DefaultLayout from '@/layouts/default/Default.vue';
 
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
@@ -31,7 +33,8 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 const routes = [
   {
     path: '/',
-    component: () => import('@/layouts/default/Default.vue'),
+    component: DefaultLayout,
+    meta: { requiresAuth: true },
     children: [
       {
         path: '',
@@ -72,7 +75,7 @@ const routes = [
   },
   {
     path: '/admin',
-    component: () => import('@/layouts/admin/Admin.vue'),
+    component: AdminLayout,
     meta: { requiresAuth: true, requiresAdmin: true },
     children: [
       {
@@ -113,7 +116,17 @@ const routes = [
       {
         path: 'news',
         name: 'AdminNews',
-        component: AdminNews,
+        component: () => import('../views/Admin/News/News.vue'),
+      },
+      {
+        path: 'news/categories',
+        name: 'AdminNewsCategories',
+        component: () => import('../views/Admin/News/Categories.vue'),
+      },
+      {
+        path: 'news/subcategories',
+        name: 'AdminNewsSubcategories',
+        component: () => import('../views/Admin/News/Subcategories.vue'),
       },
       {
         path: 'churches',

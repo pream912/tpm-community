@@ -39,6 +39,25 @@
                         <v-col cols="12">
                           <v-textarea v-model="editedItem.body" label="Body"></v-textarea>
                         </v-col>
+                        <v-col cols="12" sm="6">
+                          <v-select
+                            v-model="editedItem.category_id"
+                            :items="categories"
+                            item-title="name"
+                            item-value="id"
+                            label="Category"
+                            @update:modelValue="fetchNewsSubcategories"
+                          ></v-select>
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                          <v-select
+                            v-model="editedItem.subcategory_id"
+                            :items="subcategories"
+                            item-title="name"
+                            item-value="id"
+                            label="Subcategory"
+                          ></v-select>
+                        </v-col>
                         <v-col cols="12">
                           <v-file-input v-model="coverImage" label="Cover Image"></v-file-input>
                         </v-col>
@@ -88,6 +107,8 @@ const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const news = ref([]);
+const categories = ref([]);
+const subcategories = ref([]);
 const loading = ref(true);
 const dialog = ref(false);
 const dialogDelete = ref(false);
@@ -99,6 +120,8 @@ const editedItem = ref({
   body: '',
   cover_image_url: '',
   is_pinned: false,
+  category_id: null,
+  subcategory_id: null,
 });
 const defaultItem = ref({
   id: null,
@@ -107,12 +130,16 @@ const defaultItem = ref({
   body: '',
   cover_image_url: '',
   is_pinned: false,
+  category_id: null,
+  subcategory_id: null,
 });
 const coverImage = ref(null);
 
 const headers = [
   { title: 'Title', key: 'title' },
   { title: 'Short Description', key: 'short_description' },
+  { title: 'Category', key: 'category.name' },
+  { title: 'Subcategory', key: 'subcategory.name' },
   { title: 'Pinned', key: 'is_pinned' },
   { title: 'Actions', key: 'actions', sortable: false },
 ];
@@ -140,13 +167,48 @@ const fetchNews = async () => {
   }
 };
 
+const fetchNewsCategories = async () => {
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const response = await axios.get('/api/news/categories', {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      categories.value = response.data.data;
+    }
+  } catch (error) {
+    console.error('Error fetching news categories:', error);
+  }
+};
+
+const fetchNewsSubcategories = async (categoryId) => {
+  if (!categoryId) return;
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+      const response = await axios.get(`/api/news/subcategories?category_id=${categoryId}`, {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      subcategories.value = response.data.data;
+    }
+  } catch (error) {
+    console.error('Error fetching news subcategories:', error);
+  }
+};
+
 onMounted(() => {
   fetchNews();
+  fetchNewsCategories();
 });
 
 const editItem = (item) => {
   editedIndex.value = news.value.indexOf(item);
   editedItem.value = Object.assign({}, item);
+  fetchNewsSubcategories(editedItem.value.category_id);
   dialog.value = true;
 };
 
@@ -180,6 +242,8 @@ const save = async () => {
     formData.append('title', editedItem.value.title);
     formData.append('short_description', editedItem.value.short_description);
     formData.append('body', editedItem.value.body);
+    formData.append('category_id', editedItem.value.category_id);
+    formData.append('subcategory_id', editedItem.value.subcategory_id);
     if (coverImage.value) {
       formData.append('cover_image', coverImage.value[0]);
     }

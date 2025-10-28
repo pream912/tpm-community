@@ -3,12 +3,11 @@
     <v-app-bar-title>
       <v-icon icon="mdi-circle-slice-4" />
 
-      Base
+      TPM - Community
     </v-app-bar-title>
     <v-menu open-on-hover>
       <template v-slot:activator="{ props }">
-        <v-btn v-bind="props">
-          Menu
+        <v-btn icon="mdi-menu" v-bind="props">
         </v-btn>
       </template>
 
@@ -21,7 +20,7 @@
         </v-list-item>
       </v-list>
     </v-menu>
-    <v-menu open-on-hover>
+    <!-- <v-menu open-on-hover>
       <template v-slot:activator="{ props }">
         <v-btn v-bind="props">
           Admin
@@ -36,7 +35,7 @@
           <v-list-item-title>Subscription Plans</v-list-item-title>
         </v-list-item>
       </v-list>
-    </v-menu>
+    </v-menu> -->
   </v-app-bar>
 </template>
 

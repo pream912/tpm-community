@@ -22,10 +22,10 @@
     <v-row>
       <v-col v-for="article in filteredNews" :key="article.id" cols="12" sm="6" md="4">
         <v-card>
-          <v-img :src="article.cover" height="200px"></v-img>
+          <v-img v-if="article.cover_image_url" :src="article.cover_image_url" height="200px"></v-img>
           <v-card-title>{{ article.title }}</v-card-title>
-          <v-card-subtitle>{{ article.category }} - {{ article.subcategory }}</v-card-subtitle>
-          <v-card-text>{{ article.excerpt }}</v-card-text>
+          <v-card-subtitle>{{ article.category?.name }} - {{ article.subcategory?.name }}</v-card-subtitle>
+          <v-card-text>{{ article.short_description }}</v-card-text>
           <v-card-actions>
             <v-btn text>Read More</v-btn>
           </v-card-actions>
@@ -36,21 +36,36 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import { news } from '@/data/news.js'
+import { ref, computed, onMounted } from 'vue'
+import axios from 'axios'
 
 const search = ref('')
 const category = ref('All')
+const news = ref([])
+
+const fetchNews = async () => {
+  try {
+    const response = await axios.get('api/news')
+    news.value = response.data.data
+    console.log('Fetched news data:', news.value)
+  } catch (error) {
+    console.error('Error fetching news:', error)
+  }
+}
+
+onMounted(() => {
+  fetchNews()
+})
 
 const categories = computed(() => {
-  const cats = new Set(news.map(n => n.category))
+  const cats = new Set(news.value.map(n => n.category?.name).filter(Boolean))
   return ['All', ...cats]
 })
 
 const filteredNews = computed(() => {
-  return news.filter(article => {
+  return news.value.filter(article => {
     const searchMatch = article.title.toLowerCase().includes(search.value.toLowerCase())
-    const categoryMatch = category.value === 'All' || article.category === category.value
+    const categoryMatch = category.value === 'All' || article.category?.name === category.value
     return searchMatch && categoryMatch
   })
 })

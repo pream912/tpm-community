@@ -50,6 +50,18 @@
             </template>
             <v-list-item-title>News</v-list-item-title>
           </v-list-item>
+          <v-list-item to="/admin/news/categories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape</v-icon>
+            </template>
+            <v-list-item-title>Categories</v-list-item-title>
+          </v-list-item>
+          <v-list-item to="/admin/news/subcategories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape-outline</v-icon>
+            </template>
+            <v-list-item-title>Subcategories</v-list-item-title>
+          </v-list-item>
           <v-list-item to="/admin/prayers">
             <template v-slot:prepend>
               <v-icon>mdi-hand-heart</v-icon>
