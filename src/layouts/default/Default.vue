@@ -32,3 +32,9 @@
   import DefaultBar from './AppBar.vue'
   import DefaultView from './View.vue'
 </script>
+
+<style>
+.v-application {
+  background: linear-gradient(to bottom, #f0f8ff, #e6e6fa);
+}
+</style>

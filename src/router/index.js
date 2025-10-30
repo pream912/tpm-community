@@ -5,6 +5,7 @@ import axios from 'axios';
 import Home from '@/views/Home.vue'
 import Audio from '@/views/Audio.vue'
 import News from '@/views/News.vue'
+import SingleNews from '@/views/SingleNews.vue'
 import Churches from '@/views/Churches.vue'
 import Profile from '@/views/Profile.vue'
 import Store from '@/pages/Store.vue'
@@ -50,6 +51,11 @@ const routes = [
         path: 'news',
         name: 'News',
         component: News,
+      },
+      {
+        path: 'news/:id',
+        name: 'SingleNews',
+        component: SingleNews,
       },
       {
         path: 'churches',

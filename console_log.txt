@@ -1,9 +1,101 @@
-Frontend console log:
-SubscriptionPlans.vue:209  POST http://localhost:5050/api/subscriptions/plans 500 (Internal Server Error)
-
-Backend console log:
-Supabase getUser error: null
-User authenticated and role set: 38408799-c46e-40bc-bc99-336b23993a5a admin
-Error: Error creating subscription plan
-    at /Users/pream/Documents/Projects/tpm/tpm-backend/src/controllers/subscriptionController.js:25:17
-    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[
+    {
+        "id": "d3c87864-8f10-4a7f-9c0c-0475022021f9",
+        "title": "Sample",
+        "description": "asd",
+        "category_id": "e1cd4a87-396d-4dab-981d-36c809ca87f8",
+        "subcategory_id": "bcc5b394-dc02-4159-9cde-9ab9fbf40aaf",
+        "tags": [
+            "test"
+        ],
+        "has_audio": false,
+        "has_script": false,
+        "duration": null,
+        "thumbnail_url": null,
+        "created_by": "38408799-c46e-40bc-bc99-336b23993a5a",
+        "is_published": true,
+        "is_premium": true,
+        "play_count": 0,
+        "created_at": "2025-10-24T04:50:27.411938+00:00",
+        "updated_at": "2025-10-24T04:50:27.411938+00:00",
+        "published_at": null,
+        "song_versions": []
+    },
+    {
+        "id": "80a31b96-e425-4efa-9f19-cc737d5a812b",
+        "title": "Je",
+        "description": "sa",
+        "category_id": "e1cd4a87-396d-4dab-981d-36c809ca87f8",
+        "subcategory_id": "bcc5b394-dc02-4159-9cde-9ab9fbf40aaf",
+        "tags": [
+            "hh"
+        ],
+        "has_audio": false,
+        "has_script": false,
+        "duration": null,
+        "thumbnail_url": null,
+        "created_by": "38408799-c46e-40bc-bc99-336b23993a5a",
+        "is_published": true,
+        "is_premium": false,
+        "play_count": 0,
+        "created_at": "2025-10-24T07:31:37.478675+00:00",
+        "updated_at": "2025-10-24T07:31:37.478675+00:00",
+        "published_at": null,
+        "song_versions": []
+    },
+    {
+        "id": "dbd21b44-ad98-4ecc-8cab-773e4b695186",
+        "title": "fd",
+        "description": "dfdf",
+        "category_id": "e1cd4a87-396d-4dab-981d-36c809ca87f8",
+        "subcategory_id": "bcc5b394-dc02-4159-9cde-9ab9fbf40aaf",
+        "tags": [
+            "ddd"
+        ],
+        "has_audio": true,
+        "has_script": false,
+        "duration": null,
+        "thumbnail_url": "https://tlcqdkrptffbaqwukrks.supabase.co/storage/v1/object/public/thumbnails/songs/thumbnails/38408799-c46e-40bc-bc99-336b23993a5a/1761291274547_VECTOR_transparent.png",
+        "created_by": "38408799-c46e-40bc-bc99-336b23993a5a",
+        "is_published": true,
+        "is_premium": true,
+        "play_count": 0,
+        "created_at": "2025-10-24T07:34:35.157769+00:00",
+        "updated_at": "2025-10-24T07:34:35.157769+00:00",
+        "published_at": null,
+        "song_versions": [
+            {
+                "id": "94188aa4-cea6-410a-b8a5-cf5ea7ecd395",
+                "song_id": "dbd21b44-ad98-4ecc-8cab-773e4b695186",
+                "duration": null,
+                "has_audio": true,
+                "created_at": "2025-10-24T07:35:17.465834+00:00",
+                "has_script": true,
+                "is_default": true,
+                "script_url": null,
+                "updated_at": "2025-10-24T07:35:17.465834+00:00",
+                "language_id": "fb2354a3-c569-4a79-ad66-1b417e20d905",
+                "version_name": "dd",
+                "audio_hls_url": "https://tlcqdkrptffbaqwukrks.supabase.co/storage/v1/object/public/audio-hls/dbd21b44-ad98-4ecc-8cab-773e4b695186/94188aa4-cea6-410a-b8a5-cf5ea7ecd395/master.m3u8",
+                "script_content": "dfd",
+                "audio_original_url": "dbd21b44-ad98-4ecc-8cab-773e4b695186/94188aa4-cea6-410a-b8a5-cf5ea7ecd395/original.mp3"
+            },
+            {
+                "id": "90cb0d29-9277-4f76-ba94-38f253fc5ba3",
+                "song_id": "dbd21b44-ad98-4ecc-8cab-773e4b695186",
+                "duration": null,
+                "has_audio": true,
+                "created_at": "2025-10-24T07:48:44.587627+00:00",
+                "has_script": true,
+                "is_default": null,
+                "script_url": null,
+                "updated_at": "2025-10-24T07:48:44.587627+00:00",
+                "language_id": "c1856d60-2e52-4136-9024-c2edc986adb6",
+                "version_name": "Fre",
+                "audio_hls_url": "https://tlcqdkrptffbaqwukrks.supabase.co/storage/v1/object/public/audio-hls/dbd21b44-ad98-4ecc-8cab-773e4b695186/90cb0d29-9277-4f76-ba94-38f253fc5ba3/master.m3u8",
+                "script_content": "sdfsdfsdf",
+                "audio_original_url": "dbd21b44-ad98-4ecc-8cab-773e4b695186/90cb0d29-9277-4f76-ba94-38f253fc5ba3/original.mp3"
+            }
+        ]
+    }
+]

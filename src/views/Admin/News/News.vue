@@ -18,7 +18,7 @@
               <v-toolbar-title>News Articles</v-toolbar-title>
               <v-divider class="mx-4" inset vertical></v-divider>
               <v-spacer></v-spacer>
-              <v-dialog v-model="dialog" max-width="700px">
+              <v-dialog v-model="dialog" max-width="700px" fullscreen>
                 <template v-slot:activator="{ props }">
                   <v-btn color="primary" dark class="mb-2" v-bind="props">New Article</v-btn>
                 </template>
@@ -37,7 +37,7 @@
                           <v-textarea v-model="editedItem.short_description" label="Short Description"></v-textarea>
                         </v-col>
                         <v-col cols="12">
-                          <v-textarea v-model="editedItem.body" label="Body"></v-textarea>
+                          <markdown-editor v-model="editedItem.body"></markdown-editor>
                         </v-col>
                         <v-col cols="12" sm="6">
                           <v-select
@@ -101,6 +101,7 @@
 import { ref, onMounted, computed, nextTick } from 'vue';
 import axios from 'axios';
 import { createClient } from '@supabase/supabase-js';
+import MarkdownEditor from '@/components/MarkdownEditor.vue';
 
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
@@ -245,16 +246,18 @@ const save = async () => {
     formData.append('category_id', editedItem.value.category_id);
     formData.append('subcategory_id', editedItem.value.subcategory_id);
     if (coverImage.value) {
-      formData.append('cover_image', coverImage.value[0]);
+      formData.append('cover_image', coverImage.value);
     }
-
+    console.log(formData);
+    console.log(coverImage.value);
+    
+    
     if (editedIndex.value > -1) {
       // Update
       try {
         const response = await axios.put(`/api/news/${editedItem.value.id}`, formData, {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
-            'Content-Type': 'multipart/form-data',
           },
         });
         Object.assign(news.value[editedIndex.value], response.data.data);
@@ -267,7 +270,6 @@ const save = async () => {
         const response = await axios.post('/api/news', formData, {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
-            'Content-Type': 'multipart/form-data',
           },
         });
         news.value.push(response.data.data);

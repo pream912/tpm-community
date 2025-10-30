@@ -12,6 +12,7 @@
           :items="songs"
           :loading="loading"
           class="elevation-1"
+          show-expand
         >
           <template v-slot:top>
             <v-toolbar flat>
@@ -64,21 +65,6 @@
                           ></v-combobox>
                         </v-col>
                         <v-col cols="12" sm="6">
-                          <v-select
-                            v-model="editedItem.language_id"
-                            :items="languages"
-                            item-title="name"
-                            item-value="id"
-                            label="Language"
-                          ></v-select>
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                          <v-text-field v-model="editedItem.version_name" label="Version Name"></v-text-field>
-                        </v-col>
-                        <v-col cols="12">
-                          <v-textarea v-model="editedItem.script" label="Script"></v-textarea>
-                        </v-col>
-                        <v-col cols="12" sm="6">
                           <v-checkbox v-model="editedItem.is_published" label="Published"></v-checkbox>
                         </v-col>
                         <v-col cols="12" sm="6">
@@ -86,9 +72,6 @@
                         </v-col>
                         <v-col cols="12">
                           <v-file-input @change="onThumbnailChange" label="Thumbnail"></v-file-input>
-                        </v-col>
-                        <v-col cols="12">
-                          <v-file-input @change="onAudioChange" label="Audio File"></v-file-input>
                         </v-col>
                       </v-row>
                     </v-container>
@@ -112,7 +95,7 @@
                   </v-card-actions>
                 </v-card>
               </v-dialog>
-              <v-dialog v-model="variantDialog" max-width="700px">
+              <v-dialog v-model="variantDialog" max-width="700px" fullscreen>
                 <v-card>
                   <v-card-title>
                     <span class="text-h5">Add Variant</span>
@@ -133,7 +116,7 @@
                           <v-text-field v-model="editedVariant.version_name" label="Version Name"></v-text-field>
                         </v-col>
                         <v-col cols="12">
-                          <v-textarea v-model="editedVariant.script" label="Script"></v-textarea>
+                          <markdown-editor v-model="editedVariant.script"></markdown-editor>
                         </v-col>
                         <v-col cols="12">
                           <v-file-input @change="onVariantAudioChange" label="Audio File"></v-file-input>
@@ -148,12 +131,27 @@
                   </v-card-actions>
                 </v-card>
               </v-dialog>
+              <v-dialog v-model="audioPlayerDialog" max-width="500px" @update:model-value="closeAudioPlayer">
+                <v-card>
+                  <v-card-title>Playing Song</v-card-title>
+                  <v-card-text>
+                    <audio ref="audioPlayer" controls></audio>
+                  </v-card-text>
+                </v-card>
+              </v-dialog>
             </v-toolbar>
           </template>
+          <template v-slot:expanded-row="{ columns, item }">
+            <tr>
+              <td :colspan="columns.length">
+                <SongVariants :variants="item.song_versions" :languages="languages" @play="playSong" @edit="editVariant" />
+              </td>
+            </tr>
+          </template>
           <template v-slot:item.actions="{ item }">
-            <v-icon small class="mr-2" @click="editItem(item)">mdi-pencil</v-icon>
-            <v-icon small @click="deleteItem(item)">mdi-delete</v-icon>
-            <v-icon small @click="addVariant(item)">mdi-plus</v-icon>
+            <v-icon small class="mr-2" @click="editItem(item.raw)">mdi-pencil</v-icon>
+            <v-icon small @click="deleteItem(item.raw)">mdi-delete</v-icon>
+            <v-icon small @click="addVariant(item.raw)">mdi-plus</v-icon>
           </template>
         </v-data-table>
       </v-col>
@@ -165,6 +163,9 @@
 import { ref, onMounted, computed, nextTick } from 'vue';
 import axios from 'axios';
 import { createClient } from '@supabase/supabase-js';
+import MarkdownEditor from '@/components/MarkdownEditor.vue';
+import SongVariants from '@/components/SongVariants.vue';
+import Hls from 'hls.js';
 
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
@@ -192,12 +193,15 @@ const editedItem = ref({
   is_published: false,
   is_premium: false,
 });
-const editedVariant = ref({
+const defaultVariant = ref({
+  id: null,
   song_id: null,
   language_id: null,
   version_name: '',
   script: '',
+  is_default: false,
 });
+const editedVariant = ref(Object.assign({}, defaultVariant.value));
 const defaultItem = ref({
   id: null,
   title: '',
@@ -214,6 +218,9 @@ const defaultItem = ref({
 const audioFile = ref(null);
 const thumbnailFile = ref(null);
 const variantAudioFile = ref(null);
+const audioPlayerDialog = ref(false);
+const audioPlayer = ref(null);
+const hls = ref(null);
 
 const headers = [
   { title: 'Title', key: 'title' },
@@ -250,6 +257,7 @@ const fetchSongs = async () => {
         },
       });
       songs.value = response.data.data;
+      console.log('Fetched songs:', songs.value);
     }
   } catch (error) {
     console.error('Error fetching songs:', error);
@@ -327,7 +335,20 @@ const deleteItem = (item) => {
 };
 
 const addVariant = (item) => {
+  editedVariant.value = Object.assign({}, defaultVariant.value);
   editedVariant.value.song_id = item.id;
+  variantDialog.value = true;
+};
+
+const editVariant = (variant) => {
+  editedVariant.value = {
+      id: variant.id,
+      song_id: variant.song_id,
+      language_id: variant.language_id,
+      version_name: variant.version_name,
+      script: variant.script_content || '',
+      is_default: variant.is_default
+  };
   variantDialog.value = true;
 };
 
@@ -345,12 +366,7 @@ const close = () => {
 const closeVariantDialog = () => {
   variantDialog.value = false;
   nextTick(() => {
-    editedVariant.value = {
-      song_id: null,
-      language_id: null,
-      version_name: '',
-      script: '',
-    };
+    editedVariant.value = Object.assign({}, defaultVariant.value);
     variantAudioFile.value = null;
   });
 };
@@ -425,14 +441,24 @@ const saveVariant = async () => {
     }
 
     try {
-      await axios.post(`/api/songs/${editedVariant.value.song_id}/versions`, formData, {
-        headers: {
-          Authorization: `Bearer ${session.access_token}`,
-        },
-      });
+      if (editedVariant.value.id) {
+        // Update
+        await axios.put(`/api/songs/${editedVariant.value.song_id}/versions/${editedVariant.value.id}`, formData, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+          },
+        });
+      } else {
+        // Create
+        await axios.post(`/api/songs/${editedVariant.value.song_id}/versions`, formData, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+          },
+        });
+      }
       fetchSongs(); // Refresh the songs list
     } catch (error) {
-      console.error('Error adding song variant:', error);
+      console.error('Error saving song variant:', error);
     }
     closeVariantDialog();
   }
@@ -453,5 +479,32 @@ const deleteItemConfirm = async () => {
     }
     closeDelete();
   }
+};
+
+const playSong = (url) => {
+  audioPlayerDialog.value = true;
+  nextTick(() => {
+    if (Hls.isSupported()) {
+      hls.value = new Hls();
+      hls.value.loadSource(url);
+      hls.value.attachMedia(audioPlayer.value);
+      hls.value.on(Hls.Events.MANIFEST_PARSED, () => {
+        audioPlayer.value.play();
+      });
+    } else if (audioPlayer.value.canPlayType('application/vnd.apple.mpegurl')) {
+      audioPlayer.value.src = url;
+      audioPlayer.value.addEventListener('loadedmetadata', () => {
+        audioPlayer.value.play();
+      });
+    }
+  });
+};
+
+const closeAudioPlayer = () => {
+  if (hls.value) {
+    hls.value.destroy();
+    hls.value = null;
+  }
+  audioPlayerDialog.value = false;
 };
 </script>

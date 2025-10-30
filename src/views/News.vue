@@ -24,10 +24,10 @@
         <v-card>
           <v-img v-if="article.cover_image_url" :src="article.cover_image_url" height="200px"></v-img>
           <v-card-title>{{ article.title }}</v-card-title>
-          <v-card-subtitle>{{ article.category?.name }} - {{ article.subcategory?.name }}</v-card-subtitle>
+          <v-card-subtitle>{{ article.category?.name }} - {{ article.subcategory?.name }} - Published on {{ new Date(article.created_at).toLocaleDateString() }}</v-card-subtitle>
           <v-card-text>{{ article.short_description }}</v-card-text>
           <v-card-actions>
-            <v-btn text>Read More</v-btn>
+            <v-btn :to="`/news/${article.id}`" text>Read More</v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
