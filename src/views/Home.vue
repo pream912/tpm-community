@@ -36,10 +36,42 @@
 
     <v-divider class="my-5"></v-divider>
 
+        <!-- Pinned Song Versions Section -->
+    <v-row class="mt-5">
+      <v-col>
+        <h2 class="headline font-weight-bold mb-3 text-center">Featured Audio</h2>
+        <v-row justify="center" v-if="pinnedSongVersions.length">
+          <v-col
+            v-for="version in pinnedSongVersions"
+            :key="version.id"
+            cols="4"
+            sm="2"
+            class="text-center"
+            @click="playPinnedSong(version)"
+          >
+            <v-avatar size="80" rounded="circle">
+              <v-img :src="version.songs.thumbnail_url || 'https://cdn.vuetifyjs.com/images/cards/docks.jpg'" cover>
+                <v-overlay absolute class="align-center justify-center">
+                  <v-icon size="36" color="white">mdi-play-circle</v-icon>
+                </v-overlay>
+              </v-img>
+            </v-avatar>
+            <div class="text-caption mt-2">{{ version.version_name }}</div>
+          </v-col>
+        </v-row>
+        <p v-else class="text-center text-subtitle-1">No featured songs available.</p>
+      </v-col>
+    </v-row>
+
+    <v-divider class="my-5"></v-divider>
+
     <!-- Pinned Prayers Section -->
     <v-row class="mt-5">
       <v-col>
         <h2 class="headline font-weight-bold mb-3 text-center">Prayers</h2>
+        <p v-if="completedPrayersCount !== null" class="text-center text-subtitle-1 mb-5">
+          {{ completedPrayersCount }} prayers answered so far.
+        </p>
         
         <v-carousel v-if="pinnedPrayers.length" show-arrows="hover" cycle hide-delimiter-background height="250">
           <v-carousel-item v-for="prayer in pinnedPrayers" :key="prayer.id">
@@ -127,13 +159,23 @@
     <v-snackbar v-model="snackbar.show" :color="snackbar.color" :timeout="3000">
       {{ snackbar.message }}
     </v-snackbar>
+
+    <v-dialog v-model="audioPlayerDialog" max-width="500px" @update:model-value="closeAudioPlayer">
+      <v-card>
+        <v-card-title>Playing: {{ currentPlayingSong ? currentPlayingSong.version_name : '' }}</v-card-title>
+        <v-card-text>
+          <audio ref="audioPlayer" controls></audio>
+        </v-card-text>
+      </v-card>
+    </v-dialog>
   </v-container>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, nextTick } from 'vue';
 import axios from 'axios';
 import { createClient } from '@supabase/supabase-js';
+import Hls from 'hls.js';
 
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
@@ -152,6 +194,14 @@ const snackbar = ref({
   message: '',
   color: '',
 });
+
+const completedPrayersCount = ref(null);
+const pinnedSongVersions = ref([]);
+
+const audioPlayerDialog = ref(false);
+const audioPlayer = ref(null);
+const hls = ref(null);
+const currentPlayingSong = ref(null);
 
 const shortcuts = ref([
   { title: 'Audio', icon: 'mdi-headphones', to: '/audio' },
@@ -192,6 +242,53 @@ const fetchPinnedPrayers = async () => {
   } catch (error) {
     console.error('Error fetching pinned prayers:', error);
   }
+};
+
+const fetchCompletedPrayersCount = async () => {
+  try {
+    const response = await axios.get('/api/prayers/completed/count');
+    completedPrayersCount.value = response.data.data;
+  } catch (error) {
+    console.error('Error fetching completed prayers count:', error);
+  }
+};
+
+const fetchPinnedSongVersions = async () => {
+  try {
+    const response = await axios.get('/api/songs/song-versions/pinned');
+    pinnedSongVersions.value = response.data.data;
+  } catch (error) {
+    console.error('Error fetching pinned song versions:', error);
+  }
+};
+
+const playPinnedSong = (version) => {
+  currentPlayingSong.value = version;
+  audioPlayerDialog.value = true;
+  nextTick(() => {
+    if (Hls.isSupported()) {
+      hls.value = new Hls();
+      hls.value.loadSource(version.audio_hls_url);
+      hls.value.attachMedia(audioPlayer.value);
+      hls.value.on(Hls.Events.MANIFEST_PARSED, () => {
+        audioPlayer.value.play();
+      });
+    } else if (audioPlayer.value.canPlayType('application/vnd.apple.mpegurl')) {
+      audioPlayer.value.src = version.audio_hls_url;
+      audioPlayer.value.addEventListener('loadedmetadata', () => {
+        audioPlayer.value.play();
+      });
+    }
+  });
+};
+
+const closeAudioPlayer = () => {
+  if (hls.value) {
+    hls.value.destroy();
+    hls.value = null;
+  }
+  audioPlayerDialog.value = false;
+  currentPlayingSong.value = null;
 };
 
 const sendPrayerRequest = async () => {
@@ -248,6 +345,8 @@ const acknowledgePrayer = async (prayer) => {
 onMounted(() => {
   fetchPinnedNews();
   fetchPinnedPrayers();
+  fetchCompletedPrayersCount();
+  fetchPinnedSongVersions();
 });
 </script>
 

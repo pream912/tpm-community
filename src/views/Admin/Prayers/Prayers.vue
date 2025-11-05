@@ -26,6 +26,9 @@
             <v-btn icon small class="mr-2" @click="unpinPrayer(item)" v-if="item.status === 'approved' && item.is_pinned">
               <v-icon>mdi-pin-off</v-icon>
             </v-btn>
+            <v-btn icon small class="mr-2" @click="completePrayer(item)" v-if="item.status === 'approved'">
+              <v-icon color="blue">mdi-check-all</v-icon>
+            </v-btn>
             <v-btn icon small @click="openDeleteDialog(item)">
               <v-icon color="red">mdi-delete</v-icon>
             </v-btn>
@@ -110,6 +113,10 @@ const pinPrayer = async (item) => {
 
 const unpinPrayer = async (item) => {
   await updatePrayer(`/api/prayers/${item.id}/unpin`, 'PUT', `Error unpinning prayer:`);
+};
+
+const completePrayer = async (item) => {
+  await updatePrayer(`/api/prayers/${item.id}/complete`, 'PUT', `Error marking prayer as completed:`);
 };
 
 const openDeleteDialog = (item) => {

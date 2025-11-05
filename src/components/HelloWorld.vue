@@ -34,7 +34,8 @@
 
             <template #subtitle>
               <div class="text-subtitle-1">
-                Change this page by updating <v-kbd>{{ `<HelloWorld />` }}</v-kbd> in <v-kbd>components/HelloWorld.vue</v-kbd>.
+                Change this page by updating <v-kbd>{{ `<HelloWorld />` }}</v-kbd> in <v-kbd>components/HelloWorld.vue</v-kbd>.<br>
+                <span v-if="completedPrayersCount !== null">{{ completedPrayersCount }} prayers answered so far.</span>
               </div>
             </template>
           </v-card>
@@ -61,6 +62,24 @@
 </template>
 
 <script setup>
+  import { ref, onMounted } from 'vue';
+  import axios from 'axios';
+
+  const completedPrayersCount = ref(null);
+
+  const fetchCompletedPrayersCount = async () => {
+    try {
+      const response = await axios.get('/api/prayers/completed/count');
+      completedPrayersCount.value = response.data.data;
+    } catch (error) {
+      console.error('Error fetching completed prayers count:', error);
+    }
+  };
+
+  onMounted(() => {
+    fetchCompletedPrayersCount();
+  });
+
   const links = [
     {
       href: 'https://vuetifyjs.com/',

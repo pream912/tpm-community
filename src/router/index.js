@@ -9,6 +9,7 @@ import SingleNews from '@/views/SingleNews.vue'
 import Churches from '@/views/Churches.vue'
 import Profile from '@/views/Profile.vue'
 import Store from '@/pages/Store.vue'
+import Scripts from '@/views/Scripts.vue'
 import Login from '@/views/Auth/Login.vue'
 import AdminDashboard from '../views/Admin/Dashboard/Dashboard.vue'
 import AdminUsers from '../views/Admin/Users/Users.vue'
@@ -46,6 +47,11 @@ const routes = [
         path: 'audio',
         name: 'Audio',
         component: Audio,
+      },
+      {
+        path: 'scripts',
+        name: 'Scripts',
+        component: Scripts,
       },
       {
         path: 'news',

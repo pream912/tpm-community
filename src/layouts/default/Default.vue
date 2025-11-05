@@ -15,6 +15,11 @@
         <span>Audio</span>
       </v-btn>
 
+      <v-btn to="/scripts">
+        <v-icon>mdi-script</v-icon>
+        <span>Scripts</span>
+      </v-btn>
+
       <v-btn to="/news">
         <v-icon>mdi-newspaper</v-icon>
         <span>News</span>

@@ -144,7 +144,14 @@
           <template v-slot:expanded-row="{ columns, item }">
             <tr>
               <td :colspan="columns.length">
-                <SongVariants :variants="item.song_versions" :languages="languages" @play="playSong" @edit="editVariant" />
+                <SongVariants
+                  :variants="item.song_versions"
+                  :languages="languages"
+                  @play="playSong"
+                  @edit="editVariant"
+                  @pin-version="pinSongVersion"
+                  @unpin-version="unpinSongVersion"
+                />
               </td>
             </tr>
           </template>
@@ -350,6 +357,40 @@ const editVariant = (variant) => {
       is_default: variant.is_default
   };
   variantDialog.value = true;
+};
+
+const pinSongVersion = async (variant) => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) {
+    try {
+      await axios.put(`/api/songs/song-versions/${variant.id}/pin`, {}, {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      fetchSongs(); // Refresh the list to show updated pinned status
+    } catch (error) {
+      console.error('Error pinning song version:', error);
+      // Optionally show a snackbar or alert to the user
+    }
+  }
+};
+
+const unpinSongVersion = async (variant) => {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (session) {
+    try {
+      await axios.put(`/api/songs/song-versions/${variant.id}/unpin`, {}, {
+        headers: {
+          Authorization: `Bearer ${session.access_token}`,
+        },
+      });
+      fetchSongs(); // Refresh the list to show updated pinned status
+    } catch (error) {
+      console.error('Error unpinning song version:', error);
+      // Optionally show a snackbar or alert to the user
+    }
+  }
 };
 
 const close = () => {
