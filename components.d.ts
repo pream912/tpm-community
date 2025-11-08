@@ -14,6 +14,7 @@ declare module 'vue' {
     ProductCard: typeof import('./src/components/ProductCard.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    ScriptVariants: typeof import('./src/components/ScriptVariants.vue')['default']
     SongVariants: typeof import('./src/components/SongVariants.vue')['default']
   }
 }

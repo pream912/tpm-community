@@ -25,12 +25,17 @@ import AdminProductCategories from '../views/Admin/Products/Categories.vue'
 import AdminProductSubcategories from '../views/Admin/Products/Subcategories.vue'
 import AdminMatrimony from '../views/Admin/Matrimony/Matrimony.vue'
 import AdminLanguages from '../views/Admin/Languages/Languages.vue'
+import AdminScripts from '../views/Admin/Scripts/Scripts.vue'
+import AdminScriptCategories from '../views/Admin/Scripts/Categories.vue'
+import AdminScriptSubcategories from '../views/Admin/Scripts/Subcategories.vue'
 import AdminLayout from '@/layouts/admin/Admin.vue';
 import DefaultLayout from '@/layouts/default/Default.vue';
 
 const supabaseUrl = "https://tlcqdkrptffbaqwukrks.supabase.co";
 const supabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRsY3Fka3JwdGZmYmFxd3VrcmtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MDcwMDksImV4cCI6MjA3NjM4MzAwOX0.mUv40my0vGCmwNnOuRpZ7nHOeAG3yj4cl_zgO7yUu1o";
 const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export { supabase };
 
 const routes = [
   {
@@ -77,6 +82,26 @@ const routes = [
         path: 'store',
         name: 'Store',
         component: Store,
+      },
+      {
+        path: 'matrimony',
+        name: 'Matrimony',
+        component: () => import('@/pages/Matrimony.vue'),
+      },
+      {
+        path: 'matrimony/my-profile',
+        name: 'MyMatrimonyProfile',
+        component: () => import('@/pages/MatrimonyForm.vue'),
+      },
+      {
+        path: 'matrimony/search',
+        name: 'MatrimonySearch',
+        component: () => import('@/pages/MatrimonySearch.vue'),
+      },
+      {
+        path: 'matrimony/profiles/:id',
+        name: 'ViewMatrimonyProfile',
+        component: () => import('@/pages/MatrimonyProfile.vue'),
       },
     ],
   },
@@ -166,9 +191,29 @@ const routes = [
         component: AdminMatrimony,
       },
       {
+        path: 'matrimony/pending',
+        name: 'AdminMatrimonyPending',
+        component: () => import('@/views/Admin/Matrimony/Pending.vue'),
+      },
+      {
         path: 'languages',
         name: 'AdminLanguages',
         component: AdminLanguages,
+      },
+      {
+        path: 'scripts',
+        name: 'AdminScripts',
+        component: AdminScripts,
+      },
+      {
+        path: 'scripts/categories',
+        name: 'AdminScriptCategories',
+        component: AdminScriptCategories,
+      },
+      {
+        path: 'scripts/subcategories',
+        name: 'AdminScriptSubcategories',
+        component: AdminScriptSubcategories,
       },
     ],
   },

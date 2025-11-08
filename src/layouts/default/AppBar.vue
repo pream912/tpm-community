@@ -15,6 +15,9 @@
         <v-list-item to="/churches">
           <v-list-item-title>Churches</v-list-item-title>
         </v-list-item>
+        <v-list-item to="/matrimony">
+          <v-list-item-title>Matrimony</v-list-item-title>
+        </v-list-item>
         <v-list-item to="/profile">
           <v-list-item-title>Profile</v-list-item-title>
         </v-list-item>

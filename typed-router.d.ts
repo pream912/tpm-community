@@ -19,6 +19,10 @@ declare module 'vue-router/auto-routes' {
    */
   export interface RouteNamedMap {
     '/': RouteRecordInfo<'/', '/', Record<never, never>, Record<never, never>>,
+    '/Matrimony': RouteRecordInfo<'/Matrimony', '/Matrimony', Record<never, never>, Record<never, never>>,
+    '/MatrimonyForm': RouteRecordInfo<'/MatrimonyForm', '/MatrimonyForm', Record<never, never>, Record<never, never>>,
+    '/MatrimonyProfile': RouteRecordInfo<'/MatrimonyProfile', '/MatrimonyProfile', Record<never, never>, Record<never, never>>,
+    '/MatrimonySearch': RouteRecordInfo<'/MatrimonySearch', '/MatrimonySearch', Record<never, never>, Record<never, never>>,
     '/Store': RouteRecordInfo<'/Store', '/Store', Record<never, never>, Record<never, never>>,
   }
 
@@ -35,6 +39,22 @@ declare module 'vue-router/auto-routes' {
   export interface _RouteFileInfoMap {
     'src/pages/index.vue': {
       routes: '/'
+      views: never
+    }
+    'src/pages/Matrimony.vue': {
+      routes: '/Matrimony'
+      views: never
+    }
+    'src/pages/MatrimonyForm.vue': {
+      routes: '/MatrimonyForm'
+      views: never
+    }
+    'src/pages/MatrimonyProfile.vue': {
+      routes: '/MatrimonyProfile'
+      views: never
+    }
+    'src/pages/MatrimonySearch.vue': {
+      routes: '/MatrimonySearch'
       views: never
     }
     'src/pages/Store.vue': {

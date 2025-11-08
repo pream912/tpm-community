@@ -31,7 +31,7 @@
                     <v-container>
                       <v-row>
                         <v-col cols="12" sm="6">
-                          <v-text-field v-model="editedItem.name" label="Name"></v-text-field>
+                          <v-text-field v-model="editedItem.name" label="Local"></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
                           <v-text-field v-model="editedItem.center" label="Center"></v-text-field>
@@ -40,10 +40,13 @@
                           <v-text-field v-model="editedItem.country" label="Country"></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="6">
-                          <v-text-field v-model="editedItem.phone" label="Phone"></v-text-field>
+                          <v-text-field v-model="editedItem.phone_number" label="Phone"></v-text-field>
                         </v-col>
                         <v-col cols="12">
                           <v-text-field v-model="editedItem.location_url" label="Location URL"></v-text-field>
+                        </v-col>
+                        <v-col cols="12">
+                          <v-textarea v-model="editedItem.address" label="Address"></v-textarea>
                         </v-col>
                       </v-row>
                     </v-container>
@@ -98,23 +101,26 @@ const editedItem = ref({
   name: '',
   center: '',
   country: '',
-  phone: '',
+  phone_number: '',
   location_url: '',
+  address: '',
 });
 const defaultItem = ref({
   id: null,
   name: '',
   center: '',
   country: '',
-  phone: '',
+  phone_number: '',
   location_url: '',
+  address: '',
 });
 
 const headers = [
-  { title: 'Name', key: 'name' },
+  { title: 'Local', key: 'name' },
   { title: 'Center', key: 'center' },
   { title: 'Country', key: 'country' },
-  { title: 'Phone', key: 'phone' },
+  { title: 'Address', key: 'address' },
+  { title: 'Phone', key: 'phone_number' },
   { title: 'Location URL', key: 'location_url' },
   { title: 'Actions', key: 'actions', sortable: false },
 ];

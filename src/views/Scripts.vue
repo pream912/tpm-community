@@ -119,7 +119,7 @@ const fetchFilters = async () => {
     if (session) {
       const [langRes, catRes] = await Promise.all([
         axios.get('/api/languages', { headers: { Authorization: `Bearer ${session.access_token}` } }),
-        axios.get('/api/categories', { headers: { Authorization: `Bearer ${session.access_token}` } }),
+        axios.get('/api/scripts/categories', { headers: { Authorization: `Bearer ${session.access_token}` } }),
       ]);
       languages.value = langRes.data.data;
       categories.value = catRes.data.data;

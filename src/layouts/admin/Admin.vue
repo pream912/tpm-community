@@ -140,6 +140,36 @@
             </template>
             <v-list-item-title>Matrimony</v-list-item-title>
           </v-list-item>
+          <v-list-item to="/admin/matrimony/pending">
+            <template v-slot:prepend>
+              <v-icon>mdi-clock-outline</v-icon>
+            </template>
+            <v-list-item-title>Pending Profiles</v-list-item-title>
+          </v-list-item>
+        </v-list-group>
+
+        <v-list-group value="ScriptsManagement">
+          <template v-slot:activator="{ props }">
+            <v-list-item v-bind="props" prepend-icon="mdi-script-text" title="Scripts Management"></v-list-item>
+          </template>
+          <v-list-item to="/admin/scripts">
+            <template v-slot:prepend>
+              <v-icon>mdi-script</v-icon>
+            </template>
+            <v-list-item-title>Scripts</v-list-item-title>
+          </v-list-item>
+          <v-list-item to="/admin/scripts/categories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape</v-icon>
+            </template>
+            <v-list-item-title>Categories</v-list-item-title>
+          </v-list-item>
+          <v-list-item to="/admin/scripts/subcategories">
+            <template v-slot:prepend>
+              <v-icon>mdi-shape-outline</v-icon>
+            </template>
+            <v-list-item-title>Subcategories</v-list-item-title>
+          </v-list-item>
         </v-list-group>
       </v-list>
     </v-navigation-drawer>
