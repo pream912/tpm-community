@@ -1,17 +1,5 @@
-/Users/pream/Documents/Projects/tpm/tpm-backend/src/controllers/prayerController.js:5
-exports.getCompletedPrayersCount = asyncHandler(async (req, res, next) => {
-^
-
-ReferenceError: asyncHandler is not defined
-    at Object.<anonymous> (/Users/pream/Documents/Projects/tpm/tpm-backend/src/controllers/prayerController.js:5:1)
-    at Module._compile (node:internal/modules/cjs/loader:1688:14)
-    at Object..js (node:internal/modules/cjs/loader:1820:10)
-    at Module.load (node:internal/modules/cjs/loader:1423:32)
-    at Function._load (node:internal/modules/cjs/loader:1246:12)
-    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
-    at Module.require (node:internal/modules/cjs/loader:1445:12)
-    at require (node:internal/modules/helpers:135:16)
-    at Object.<anonymous> (/Users/pream/Documents/Projects/tpm/tpm-backend/src/routes/prayers.js:14:5)
-
-Node.js v22.18.0
+Photograph file: File {name: 'briucher.jpeg', lastModified: 1762055671656, lastModifiedDate: Sun Nov 02 2025 09:24:31 GMT+0530 (India Standard Time), webkitRelativePath: '', size: 116330, …}
+MatrimonyForm.vue:133 Certificate file: File {name: 'brochure.pdf', lastModified: 1762056392886, lastModifiedDate: Sun Nov 02 2025 09:36:32 GMT+0530 (India Standard Time), webkitRelativePath: '', size: 564968, …}
+MatrimonyForm.vue:108 Submitting profile: Proxy(Object) {id: '55ed120b-9edc-4484-b9a0-291130cf3133', user_id: '38408799-c46e-40bc-bc99-336b23993a5a', name: 'Test', gender: 'Male', date_of_birth: '1991-12-01', …}
+MatrimonyForm.vue:108 Submitting profile: Proxy(Object) {id: '55ed120b-9edc-4484-b9a0-291130cf3133', user_id: '38408799-c46e-40bc-bc99-336b23993a5a', name: 'Test', gender: 'Male', date_of_birth: '1991-12-01', …}
+index.js:229 Supabase Session: {access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6ImlSMnVOTGVGSEh3YXRhRX…xzZX0.MS1mvKHGijUVSPEUxXG1Qvu7ouA-kCM5cQDSThEYJJo', token_type: 'bearer', expires_in: 3600, expires_at: 1762608090, refresh_token: '7qk35fas4fmq', …}

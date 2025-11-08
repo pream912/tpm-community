@@ -105,6 +105,7 @@ export default {
   },
   methods: {
     async submit() {
+      console.log('Submitting profile:', this.profile);
       if (this.$refs.form.validate()) {
         try {
           await axios.post('/api/matrimony/profiles', this.profile);
@@ -115,11 +116,13 @@ export default {
       }
     },
     async onPhotographChange() {
-      if (this.photograph && this.photograph.length > 0) {
+      console.log('Photograph file:', this.photograph);
+      if (this.photograph) {
         try {
           const formData = new FormData();
-          formData.append('photograph', this.photograph[0]);
+          formData.append('photograph', this.photograph);
           const response = await axios.post('/api/matrimony/profiles/upload/photograph', formData);
+          console.log('Server response:', response.data);
           this.profile.photograph_url = response.data.data.url;
         } catch (error) {
           console.error(error);
@@ -127,11 +130,13 @@ export default {
       }
     },
     async onCertificateChange() {
-      if (this.certificate && this.certificate.length > 0) {
+      console.log('Certificate file:', this.certificate);
+      if (this.certificate) {
         try {
           const formData = new FormData();
-          formData.append('certificate', this.certificate[0]);
+          formData.append('certificate', this.certificate);
           const response = await axios.post('/api/matrimony/profiles/upload/certificate', formData);
+          console.log('Server response:', response.data);
           this.profile.baptised_certificate_url = response.data.data.url;
         } catch (error) {
           console.error(error);
